@@ -2,7 +2,8 @@
 export const CONTACT_EMAIL: string = ""
 export const X_HANDLE: string = "aureole_rh"
 export const DEV_X_HANDLE: string = ""
-export const GITHUB_REPO_URL: string = ""
+export const GITHUB_REPO_URL: string = "https://github.com/aureole-rh/aureole"
+export const NPM_PACKAGE_URL: string = "https://www.npmjs.com/package/aureole"
 
 type ConnectLink = {
   label: string
@@ -30,6 +31,16 @@ export const CONNECT_LINKS: readonly ConnectLink[] = [
           label: "GitHub",
           href: GITHUB_REPO_URL,
           display: GITHUB_REPO_URL.replace(/^https:\/\//, ""),
+          external: true,
+        },
+      ]
+    : []),
+  ...(NPM_PACKAGE_URL
+    ? [
+        {
+          label: "npm",
+          href: NPM_PACKAGE_URL,
+          display: "npx aureole",
           external: true,
         },
       ]

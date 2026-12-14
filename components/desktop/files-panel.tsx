@@ -129,7 +129,7 @@ export function FilesPanel({ running }: { running: boolean }) {
       aria-label="Files"
     >
       <div className="mb-2 flex items-baseline justify-between gap-3">
-        <h2 className="font-mono text-[11px] text-[var(--fg-muted)]">files</h2>
+        <h2 className="hd-console-h">Files</h2>
         <div role="tablist" aria-label="Folder" className="flex gap-1">
           {FOLDERS.map((f) => (
             <button

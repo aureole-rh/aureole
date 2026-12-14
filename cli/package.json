@@ -1,0 +1,34 @@
+{
+  "name": "aureole",
+  "version": "0.2.0",
+  "description": "Let agents work. Keep control. Connect any MCP client to an Aureole cloud desktop.",
+  "keywords": [
+    "ai-agents",
+    "claude",
+    "cloud-desktop",
+    "codex",
+    "computer-use",
+    "cursor",
+    "mcp"
+  ],
+  "homepage": "https://aureole.cloud",
+  "bugs": "https://github.com/aureole-rh/aureole/issues",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aureole-rh/aureole.git",
+    "directory": "cli"
+  },
+  "bin": {
+    "aureole": "bin/aureole.mjs"
+  },
+  "files": [
+    "bin",
+    "README.md",
+    "LICENSE"
+  ],
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  }
+}

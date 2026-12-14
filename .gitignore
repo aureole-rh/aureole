@@ -64,3 +64,5 @@ infra/e2b/desktop-template/e2b.cloud.Dockerfile
 
 # X content package (large media)
 konten-x/
+.token.json
+.local/

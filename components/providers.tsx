@@ -45,7 +45,7 @@ export function Providers({ children }: { children: ReactNode }) {
         redirectTo="/desktop"
         emailAndPassword={{
           enabled: true,
-          forgotPassword: false,
+          forgotPassword: process.env.NEXT_PUBLIC_EMAIL_RESET === "1",
           requireEmailVerification: false,
         }}
         navigate={({ to, replace }) =>

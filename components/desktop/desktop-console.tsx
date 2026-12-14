@@ -882,7 +882,7 @@ export function DesktopConsole({
       : "unlimited calls"
 
   return (
-    <div data-marketing data-ink={dataInk} className="min-h-svh">
+    <div data-marketing data-console data-ink={dataInk} className="min-h-svh">
       <Toaster />
       <ProductHeader
         meta={
@@ -1075,7 +1075,7 @@ export function DesktopConsole({
             >
               <div className="os-titlebar flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5">
                 <div className="flex min-w-0 items-center gap-3">
-                  <div className="hidden min-w-0 items-center gap-1.5 border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1 font-mono text-[11px] text-[var(--fg-muted)] sm:inline-flex">
+                  <div className="hidden min-w-0 items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1 font-mono text-[11px] text-[var(--fg-muted)] sm:inline-flex">
                     <span
                       className={`size-1.5 shrink-0 rounded-full ${statusDotClass(status, takeoverActive)}`}
                     />
@@ -1092,7 +1092,7 @@ export function DesktopConsole({
                 </div>
 
                 <div className="flex shrink-0 items-center justify-end gap-2">
-                  <span className="hidden items-center gap-1.5 border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-0.5 font-mono text-[11px] text-[var(--fg-ink)] md:inline-flex">
+                  <span className="hidden items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-0.5 font-mono text-[11px] text-[var(--fg-ink)] md:inline-flex">
                     <span
                       className={`size-1.5 rounded-full ${statusDotClass(status, takeoverActive)}`}
                     />
@@ -1108,7 +1108,7 @@ export function DesktopConsole({
                     onClick={() => loadMemberDesktop(user.id)}
                     className={paperPill}
                   >
-                    my desktop
+                    My desktop
                   </button>
                 ) : null}
                 {(data.viewerRole === "owner" || data.viewerRole === "admin") &&
@@ -1126,9 +1126,7 @@ export function DesktopConsole({
                     className={paperPill}
                   >
                     <Pause className="size-3" aria-hidden />
-                    <span>
-                      {busyAction === "pause" ? "pausing..." : "pause"}
-                    </span>
+                    <span>{busyAction === "pause" ? "Pausing…" : "Pause"}</span>
                   </button>
                 ) : null}
                 <button
@@ -1151,7 +1149,7 @@ export function DesktopConsole({
                     rel="noreferrer"
                     className={paperPill}
                   >
-                    <span>pop out</span>
+                    <span>Pop out</span>
                     <ExternalLink className="size-3" aria-hidden />
                   </a>
                 ) : null}
@@ -1168,8 +1166,8 @@ export function DesktopConsole({
                     <Trash2 className="size-3" aria-hidden />
                     <span>
                       {busyAction === "terminate"
-                        ? "terminating..."
-                        : "terminate"}
+                        ? "Terminating…"
+                        : "Terminate"}
                     </span>
                   </button>
                 ) : null}
@@ -1226,10 +1224,10 @@ export function DesktopConsole({
                 </>
               ) : (
                 <div
-                  className="flex h-[min(46svh,720px)] min-h-[220px] flex-col items-center justify-center bg-cover bg-center px-6 text-center sm:h-[min(68vh,720px)] sm:min-h-[480px]"
+                  className="hd-console-stage flex h-[min(46svh,720px)] min-h-[220px] flex-col items-center justify-center bg-cover bg-center px-6 text-center sm:h-[min(68vh,720px)] sm:min-h-[480px]"
                   style={{ backgroundImage: "url(/art/halden/sky-small.webp)" }}
                 >
-                  <div className="flex max-w-md flex-col items-center bg-[var(--bg-surface)] px-8 py-8">
+                  <div className="hd-console-card flex max-w-md flex-col items-center px-9 py-9">
                     <h1 className="hd-serif max-w-md text-balance text-[32px] leading-none tracking-[-0.035em] text-[var(--fg-ink)]">
                       {status === "paused"
                         ? `${isOwnDesktop ? "Your" : `${data.owner.name}'s`} desktop is paused`
@@ -1258,7 +1256,7 @@ export function DesktopConsole({
                         type="button"
                         disabled={busyAction !== null}
                         onClick={startDesktop}
-                        className={`btn-aqua mt-6 inline-flex h-12 items-center gap-2 px-6 text-[15px] font-medium disabled:cursor-not-allowed disabled:opacity-50 ${focusRing}`}
+                        className={`btn-aqua hd-console-cta mt-7 inline-flex h-12 items-center gap-2 px-7 text-[15px] font-medium disabled:cursor-not-allowed disabled:opacity-50 ${focusRing}`}
                       >
                         <Play className="size-3.5" aria-hidden />
                         <span>
@@ -1280,8 +1278,8 @@ export function DesktopConsole({
             <div className="os-window p-3.5">
               <section>
                 <div className="mb-1 flex items-baseline justify-between gap-3">
-                  <h2 className="font-mono text-[11px] text-[var(--fg-muted)]">
-                    audit tape · times in ET
+                  <h2 className="hd-console-h">
+                    Audit tape <small>times in ET</small>
                   </h2>
                   <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[var(--fg-muted)] tabular-nums">
                     <span
@@ -1309,7 +1307,7 @@ export function DesktopConsole({
                     </ul>
                     {data.auditLogs.length > AUDIT_PREVIEW ? (
                       <RailFold
-                        label="earlier"
+                        label="Earlier"
                         meta={String(data.auditLogs.length - AUDIT_PREVIEW)}
                       >
                         <ul>
@@ -1329,9 +1327,7 @@ export function DesktopConsole({
 
               <section className="mt-3 border-t border-[var(--border-subtle)] pt-3">
                 <div className="mb-2 flex items-baseline justify-between gap-3">
-                  <h2 className="font-mono text-[11px] text-[var(--fg-muted)]">
-                    checkpoints
-                  </h2>
+                  <h2 className="hd-console-h">Checkpoints</h2>
                   <span className="font-mono text-[11px] text-[var(--fg-muted)] tabular-nums">
                     {data.snapshots.length}/
                     {data.entitlement.limits.maxSnapshots}
@@ -1397,7 +1393,7 @@ export function DesktopConsole({
                 )}
                 {data.snapshots.length > SNAPSHOT_PREVIEW ? (
                   <RailFold
-                    label="older"
+                    label="Older"
                     meta={String(data.snapshots.length - SNAPSHOT_PREVIEW)}
                   >
                     <ul>
@@ -1423,7 +1419,7 @@ export function DesktopConsole({
               {isOwnDesktop ? <FilesPanel running={isRunning} /> : null}
 
               <RailFold
-                label="machine"
+                label="Machine"
                 meta={`${data.entitlement.planName.toLowerCase()} · ${
                   takeoverActive ? "human" : "agent"
                 }`}
@@ -1478,7 +1474,7 @@ export function DesktopConsole({
               </RailFold>
 
               {isOwnDesktop ? (
-                <RailFold label="mcp.json" meta="browser sign-in">
+                <RailFold label="Connect a client" meta="browser sign-in">
                   <p className="mb-2 text-[13px] leading-relaxed text-[var(--fg-muted)]">
                     Signs in through the browser. No API key.
                   </p>
@@ -1634,9 +1630,7 @@ function RailFold({
             className="size-3 shrink-0 translate-y-px text-[var(--fg-muted)] transition-transform group-open:rotate-90"
             aria-hidden
           />
-          <span className="shrink-0 font-mono text-[11px] text-[var(--fg-muted)]">
-            {label}
-          </span>
+          <span className="hd-console-fold shrink-0">{label}</span>
           {meta ? (
             <span className="min-w-0 flex-1 truncate text-right font-mono text-[11px] text-[var(--fg-ink)]">
               {meta}

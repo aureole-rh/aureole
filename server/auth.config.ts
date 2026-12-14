@@ -14,6 +14,7 @@ import { mcpEndpoint } from "@/lib/mcp-path"
 import { PLAN_CATALOG } from "@/lib/plans"
 
 import * as schema from "./db/schema"
+import { mailerConfigured, renderMail, sendMail } from "./lib/mailer"
 
 export type CreateAuthOptions = {
   mcpResourceUrl?: string
@@ -57,6 +58,27 @@ export function createAuth(
       disableSignUp: false,
       requireEmailVerification: false,
       minPasswordLength: 8,
+      resetPasswordTokenExpiresIn: 60 * 60,
+      revokeSessionsOnPasswordReset: true,
+      ...(mailerConfigured()
+        ? {
+            async sendResetPassword({ user, url }) {
+              const mail = renderMail({
+                heading: "Reset your password",
+                body: "Someone asked to reset the password for your Aureole account. If it was you, choose a new one below. The link works for one hour.",
+                action: "Choose a new password",
+                url,
+                footnote:
+                  "If you did not ask for this, ignore this email and your password stays the same.",
+              })
+              void sendMail({
+                to: user.email,
+                subject: "Reset your Aureole password",
+                ...mail,
+              })
+            },
+          }
+        : {}),
     },
     account: {
       accountLinking: {
@@ -101,9 +123,25 @@ export function createAuth(
         },
         async sendInvitationEmail(data) {
           const inviteUrl = `${appOrigin}/auth/accept-invitation?invitationId=${encodeURIComponent(data.id)}`
-          console.info(
-            `[aureole:invite] ${data.inviter.user.email} invited ${data.email} (${data.role}) to "${data.organization.name}": ${inviteUrl}`
-          )
+          const inviter = data.inviter.user.name || data.inviter.user.email
+          const mail = renderMail({
+            heading: `Join ${data.organization.name} on Aureole`,
+            body: `${inviter} invited you to the ${data.organization.name} workspace as ${data.role}. Accept to share its desktops and audit tape. The invitation lasts seven days.`,
+            action: "Accept invitation",
+            url: inviteUrl,
+            footnote:
+              "If you were not expecting this, you can ignore it. Nothing happens until you accept.",
+          })
+          const sent = await sendMail({
+            to: data.email,
+            subject: `${inviter} invited you to ${data.organization.name}`,
+            ...mail,
+          })
+          if (!sent) {
+            console.info(
+              `[aureole:invite] ${data.email} (${data.role}) to "${data.organization.name}": ${inviteUrl}`
+            )
+          }
         },
       }),
       stripe({

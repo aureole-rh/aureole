@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 
 import { BRAND } from "@/lib/brand"
 import { TOKEN_CONTRACT_ADDRESS } from "@/lib/token"
@@ -11,7 +11,20 @@ function shortContractAddress(address: string) {
 
 export function ContractAddressChip({ full = false }: { full?: boolean }) {
   const [copied, setCopied] = useState(false)
-  const ca = TOKEN_CONTRACT_ADDRESS
+  const [ca, setCa] = useState(TOKEN_CONTRACT_ADDRESS)
+
+  useEffect(() => {
+    let live = true
+    fetch("/token.json", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j: { ca?: string | null } | null) => {
+        if (live && j?.ca) setCa(j.ca)
+      })
+      .catch(() => {})
+    return () => {
+      live = false
+    }
+  }, [])
 
   async function copy() {
     if (!ca) return

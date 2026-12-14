@@ -1,0 +1,170 @@
+/* Console skin: the desktop page wears the site's sky. Light is a day sky with
+   liquid-glass panels; ink mode is the night band's lapis. Presentation only. */
+[data-marketing][data-console] {
+  --console-glass: rgba(255, 255, 255, 0.62);
+  --console-glass-edge: rgba(255, 255, 255, 0.85);
+  --console-line: rgba(20, 40, 70, 0.1);
+  --console-gold: #a5802f;
+  --border-subtle: rgba(20, 40, 70, 0.1);
+  --bg-chrome: rgba(255, 255, 255, 0.55);
+  --bg-surface: rgba(255, 255, 255, 0.7);
+  background:
+    radial-gradient(
+      120% 70% at 50% -10%,
+      #cfe3f6 0%,
+      rgba(207, 227, 246, 0) 60%
+    ),
+    linear-gradient(180deg, #e6f0f9 0%, #f3f6fa 45%, #f6f7f9 100%);
+  background-attachment: fixed;
+}
+[data-marketing][data-console][data-ink="ink"] {
+  --console-glass: rgba(255, 255, 255, 0.045);
+  --console-glass-edge: rgba(255, 255, 255, 0.1);
+  --console-line: rgba(255, 255, 255, 0.08);
+  --console-gold: #d8b25e;
+  --border-subtle: rgba(255, 255, 255, 0.09);
+  --bg-chrome: rgba(255, 255, 255, 0.05);
+  --bg-surface: rgba(255, 255, 255, 0.06);
+  --bg-paper: #0a1630;
+  background:
+    radial-gradient(110% 60% at 50% -10%, #1b3a6b 0%, rgba(27, 58, 107, 0) 62%),
+    linear-gradient(180deg, #0b1a36 0%, #08132a 55%, #060e20 100%);
+  background-attachment: fixed;
+}
+
+/* header: frosted, no hard slab */
+[data-marketing][data-console] > header {
+  background: color-mix(
+    in srgb,
+    var(--console-glass) 70%,
+    transparent
+  ) !important;
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  border-bottom-color: var(--console-line) !important;
+}
+
+/* panels: liquid glass */
+[data-marketing][data-console] .os-window {
+  background: var(--console-glass);
+  border: 1px solid var(--console-glass-edge);
+  border-radius: 22px;
+  backdrop-filter: blur(22px) saturate(1.35);
+  -webkit-backdrop-filter: blur(22px) saturate(1.35);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.6) inset,
+    0 24px 60px -32px rgba(20, 50, 90, 0.35);
+}
+[data-marketing][data-console][data-ink="ink"] .os-window {
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.06) inset,
+    0 30px 70px -36px rgba(0, 0, 0, 0.8);
+}
+[data-marketing][data-console] .os-titlebar {
+  background: transparent;
+  border-bottom: 1px solid var(--console-line);
+}
+
+/* pills and buttons: rounded, quiet */
+[data-marketing][data-console] .btn-paper {
+  border-radius: 999px;
+  background: var(--bg-surface);
+  border-color: var(--console-line);
+  font-family: var(--font-sans, inherit);
+  font-size: 12.5px;
+  padding-inline: 12px;
+}
+[data-marketing][data-console] .btn-paper:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--console-gold) 55%, transparent);
+}
+[data-marketing][data-console] input {
+  border-radius: 12px;
+}
+[data-marketing][data-console] .btn-aqua {
+  border-radius: 999px;
+}
+
+/* section heads: sentence case, serif, with a quiet gold rule */
+.hd-console-h {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  font-family: var(--font-serif);
+  font-size: 17px;
+  letter-spacing: -0.02em;
+  color: var(--fg-ink);
+}
+.hd-console-h small {
+  font-family: var(--font-sans, inherit);
+  font-size: 11.5px;
+  letter-spacing: 0;
+  color: var(--fg-muted);
+}
+.hd-console-fold {
+  font-size: 13px;
+  color: var(--fg-ink);
+}
+
+/* idle stage: the sky with a glass card and one ink button */
+.hd-console-stage {
+  position: relative;
+}
+.hd-console-card {
+  background: rgba(255, 255, 255, 0.58);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 28px;
+  backdrop-filter: blur(26px) saturate(1.5);
+  -webkit-backdrop-filter: blur(26px) saturate(1.5);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.7) inset,
+    0 30px 80px -30px rgba(20, 50, 90, 0.45);
+}
+.hd-console-card::before {
+  content: "";
+  display: block;
+  width: 28px;
+  height: 1px;
+  margin: 0 auto 18px;
+  background: #c9a24f;
+}
+[data-marketing][data-console][data-ink="ink"] .hd-console-card {
+  background: rgba(8, 19, 42, 0.62);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+[data-marketing][data-console] .hd-console-card h1 {
+  font-size: 34px;
+}
+[data-marketing][data-console] .btn-aqua.hd-console-cta {
+  background: #14161c;
+  color: #fff;
+  box-shadow: 0 10px 30px -12px rgba(20, 22, 28, 0.6);
+  transition:
+    transform 0.25s var(--ease-ui),
+    box-shadow 0.25s var(--ease-ui);
+}
+[data-marketing][data-console][data-ink="ink"] .btn-aqua.hd-console-cta {
+  background: #f6f2e8;
+  color: #14161c;
+}
+@media (hover: hover) and (pointer: fine) {
+  [data-marketing][data-console] .btn-aqua.hd-console-cta:hover:not(:disabled) {
+    background: #14161c;
+    box-shadow:
+      0 0 0 1px rgba(201, 162, 79, 0.9),
+      0 14px 34px -12px rgba(20, 22, 28, 0.6);
+  }
+  [data-marketing][data-console][data-ink="ink"]
+    .btn-aqua.hd-console-cta:hover:not(:disabled) {
+    background: #f6f2e8;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-marketing][data-console] .btn-aqua.hd-console-cta {
+    transition: none;
+  }
+}
+@media (max-width: 900px) {
+  [data-marketing][data-console] {
+    background-attachment: scroll;
+  }
+}

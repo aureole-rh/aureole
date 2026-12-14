@@ -9,7 +9,7 @@ import { HaldenMark } from "@/components/halden/mark"
 import { SkyTear, type SkyTearHandle } from "@/components/halden/sky-tear"
 import { CLIENTS, ClientGlyph } from "@/components/halden/clients"
 import { WatchVideo } from "@/components/halden/watch-video"
-import { XLink } from "@/components/halden/x-link"
+import { SocialLinks } from "@/components/halden/social-links"
 import { useMarketingSession } from "@/components/marketing/shell"
 import { BRAND } from "@/lib/brand"
 
@@ -153,7 +153,7 @@ export function Hero({ endpoint }: { endpoint: string }) {
             </nav>
           </div>
           <div className="hd-nav-right">
-            <XLink />
+            <SocialLinks />
             {!isSignedIn && !isPending ? (
               <Link
                 href="/auth/sign-in?redirectTo=%2Fdesktop"

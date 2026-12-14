@@ -6,7 +6,7 @@ import { createContext, useContext, useRef, useState } from "react"
 
 import { HaldenMark } from "@/components/halden/mark"
 import { ScrollReveals } from "@/components/halden/reveal"
-import { XLink } from "@/components/halden/x-link"
+import { SocialLinks } from "@/components/halden/social-links"
 import { AnnouncementBar } from "@/components/marketing/announcement-bar"
 import { authClient } from "@/lib/auth-client"
 import { BRAND } from "@/lib/brand"
@@ -54,7 +54,7 @@ function TopBar({ isSignedIn }: { isSignedIn: boolean }) {
         <Link href="/docs" className="hd-link">
           Docs
         </Link>
-        <XLink className="hd-xlink hd-xlink--bar" />
+        <SocialLinks variant="bar" />
         <Link
           href={isSignedIn ? "/desktop" : "/auth/sign-in?redirectTo=%2Fdesktop"}
           className="hd-btn hd-btn--blue"
