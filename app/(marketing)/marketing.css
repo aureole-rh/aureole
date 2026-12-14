@@ -1,0 +1,298 @@
+/* Aureole: a white printed sheet on a grey desk, ink type, one blue.
+   The class names below are shared with /desktop, settings and auth, so the
+   whole product wears the same sheet. Portals (menus, dialogs) mount on body,
+   outside the page, so html[data-ink] carries the same tokens. */
+html[data-ink],
+[data-marketing] {
+  --bg-paper: #ffffff;
+  --bg-surface: #ffffff;
+  --bg-chrome: #f5f5f6;
+  --bg-desk: #bdbdbd;
+  --fg-ink: #14161c;
+  --fg-muted: #7b7f8a;
+  --hairline: #e6e7ea;
+  --border-subtle: #e6e7ea;
+  --border-strong: #d2d4d9;
+  --accent-blue: #2b8bf2;
+  --accent-blue-hover: #1f78dc;
+  /* older names the product screens still read */
+  --accent-sky: #2b8bf2;
+  --accent-cobalt: #2b8bf2;
+  --accent-pen: #2b8bf2;
+  --accent-crimson: #d6453d;
+  --grid-cyan: transparent;
+  --announce-bg: #14161c;
+  --announce-fg: #ffffff;
+  --halftone-dot: transparent;
+  --ease-ui: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --window-shadow: 0 1px 0 rgba(20, 22, 28, 0.04);
+  --window-shadow-raised: 0 18px 40px -18px rgba(20, 22, 28, 0.28);
+}
+
+html[data-ink="ink"],
+[data-marketing][data-ink="ink"] {
+  --bg-paper: #14161c;
+  --bg-surface: #1b1e26;
+  --bg-chrome: #222631;
+  --bg-desk: #0c0d11;
+  --fg-ink: #f3f4f6;
+  --fg-muted: #9aa0ad;
+  --hairline: #2c303b;
+  --border-subtle: #2c303b;
+  --border-strong: #3a3f4c;
+  --accent-blue: #4a9df5;
+  --accent-blue-hover: #6aaff7;
+  --accent-sky: #4a9df5;
+  --accent-cobalt: #4a9df5;
+  --accent-pen: #4a9df5;
+  --accent-crimson: #f06b62;
+  --announce-bg: #000000;
+  --announce-fg: #ffffff;
+  --window-shadow: 0 1px 0 rgba(0, 0, 0, 0.3);
+  --window-shadow-raised: 0 18px 40px -18px rgba(0, 0, 0, 0.7);
+}
+
+html[data-aureole-announce="off"] [data-announcement-bar] {
+  display: none;
+}
+
+[data-marketing] {
+  min-height: 100svh;
+  background-color: var(--bg-paper);
+  color: var(--fg-ink);
+  font-family: var(--font-sans), "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  overflow-x: clip;
+  transition:
+    background-color 0.25s var(--ease-ui),
+    color 0.25s var(--ease-ui);
+}
+
+[data-marketing] .announce-bar {
+  background: var(--announce-bg);
+  color: var(--announce-fg);
+}
+
+[data-marketing] .announce-bar a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-underline-offset: 3px;
+}
+
+[data-marketing] .announce-bar button:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+[data-marketing] ::selection {
+  background: var(--accent-blue);
+  color: #ffffff;
+}
+
+/* the serif voice; .font-note was the old handwriting class */
+[data-marketing] .font-serif,
+[data-marketing] .font-note {
+  font-family: var(--font-serif), "Iowan Old Style", Georgia, serif;
+  font-weight: 340;
+  font-optical-sizing: auto;
+  letter-spacing: -0.02em;
+}
+
+[data-marketing] .font-mono {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+  letter-spacing: 0;
+}
+
+/* a window is a sheet with a hairline: no rounding, no glow */
+:is([data-marketing], html[data-ink]) .os-window {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0;
+  box-shadow: var(--window-shadow);
+  transition:
+    transform 0.3s var(--ease-ui),
+    box-shadow 0.3s var(--ease-ui),
+    border-color 0.3s var(--ease-ui),
+    background-color 0.25s var(--ease-ui);
+}
+
+:is([data-marketing], html[data-ink]) .os-titlebar,
+[data-marketing] .os-titlebar-aqua,
+[data-marketing] .notes-header {
+  background: var(--bg-chrome);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+/* primary: solid blue, square */
+[data-marketing] .btn-aqua {
+  background: var(--accent-blue);
+  color: #ffffff;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  font-weight: 500;
+  transition:
+    background-color 0.25s var(--ease-ui),
+    transform 0.25s var(--ease-ui);
+  cursor: pointer;
+}
+
+[data-marketing] .btn-aqua:hover {
+  background: var(--accent-blue-hover);
+}
+
+[data-marketing] .btn-aqua:active {
+  transform: translateY(1px);
+}
+
+/* secondary: white with a hairline, square */
+:is([data-marketing], html[data-ink]) .btn-paper {
+  background: var(--bg-surface);
+  color: var(--fg-ink);
+  border: 1px solid var(--border-strong);
+  border-radius: 0;
+  box-shadow: none;
+  transition:
+    border-color 0.25s var(--ease-ui),
+    background-color 0.25s var(--ease-ui),
+    transform 0.25s var(--ease-ui);
+  cursor: pointer;
+}
+
+:is([data-marketing], html[data-ink]) .btn-paper:hover {
+  border-color: var(--fg-ink);
+}
+
+:is([data-marketing], html[data-ink]) .btn-paper:active {
+  transform: translateY(1px);
+}
+
+[data-marketing] .pill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 0;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  color: var(--fg-muted);
+  padding: 3px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+[data-marketing] .halftone-bg,
+[data-marketing] .sky-backdrop {
+  background-image: none;
+}
+
+[data-marketing] .sticker-blend {
+  filter: none;
+}
+
+[data-marketing] [data-window][data-raised="true"] {
+  border-color: var(--accent-blue);
+  box-shadow: var(--window-shadow-raised);
+}
+
+[data-marketing] .bubble-aqua,
+[data-marketing] .bubble-peach {
+  display: inline-block;
+  max-width: 280px;
+  border-radius: 0;
+  padding: 8px 14px;
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+[data-marketing] .bubble-aqua {
+  background: var(--accent-blue);
+  color: #ffffff;
+}
+
+[data-marketing] .bubble-peach {
+  background: var(--bg-chrome);
+  color: var(--fg-ink);
+  border: 1px solid var(--border-subtle);
+}
+
+[data-marketing] .highlight-marker {
+  background: color-mix(in srgb, var(--accent-blue) 14%, transparent);
+  padding: 0 3px;
+}
+
+@keyframes blinkCursor {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+[data-marketing] .cursor-blink {
+  animation: blinkCursor 1s infinite;
+}
+
+@keyframes eqPulse {
+  0%,
+  100% {
+    transform: scaleY(0.55);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 0.9;
+  }
+}
+
+[data-marketing] .eq-dot {
+  animation: eqPulse 1.8s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-marketing] .eq-dot,
+  [data-marketing] .cursor-blink {
+    animation: none;
+  }
+}
+
+/* settings cards sit on the sheet: hairline only */
+[data-marketing] [data-settings] [data-slot="card"] {
+  border: 1px solid var(--border-subtle);
+  border-radius: 0;
+  background-color: var(--bg-surface);
+  box-shadow: none;
+}
+
+[data-marketing] [data-settings] [data-slot="card-footer"] {
+  background-color: var(--bg-chrome);
+  border-top-color: var(--border-subtle);
+}
+
+/* shadcn inside the sheet, and anything portaled under html[data-ink] */
+html[data-ink],
+[data-marketing] {
+  --background: var(--bg-paper);
+  --foreground: var(--fg-ink);
+  --card: var(--bg-surface);
+  --card-foreground: var(--fg-ink);
+  --popover: var(--bg-surface);
+  --popover-foreground: var(--fg-ink);
+  --primary: var(--accent-blue);
+  --primary-foreground: #ffffff;
+  --secondary: var(--bg-chrome);
+  --secondary-foreground: var(--fg-ink);
+  --muted: var(--bg-chrome);
+  --muted-foreground: var(--fg-muted);
+  --accent: var(--bg-chrome);
+  --accent-foreground: var(--fg-ink);
+  --border: var(--border-subtle);
+  --input: var(--border-strong);
+  --ring: var(--accent-blue);
+  --radius: 0.125rem;
+}
